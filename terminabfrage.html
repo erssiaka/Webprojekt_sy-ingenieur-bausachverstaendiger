@@ -104,12 +104,22 @@
  const form = document.getElementById("terminForm");
  const statusEl = document.getElementById("terminStatus");
  if (!form || !statusEl) return;
- form.addEventListener("submit", (e) => {
+ const button = form.querySelector('button[type="submit"]');
+ form.addEventListener("submit", async (e) => {
  e.preventDefault();
- if (form.elements["website"] && form.elements["website"].value) return;
+ button.disabled = true;
+ statusEl.textContent = "Wird gesendet …";
+ try {
+ const res = await fetch("/api/termin", { method: "POST", body: new FormData(form) });
+ const data = await res.json();
+ if (!res.ok || !data.ok) throw new Error(data.error);
  statusEl.textContent = "Vielen Dank für Ihre Anfrage. Wir melden uns persönlich zur Terminabstimmung.";
- statusEl.style.color = "var(--accent-warm-hover)";
  form.reset();
+ } catch {
+ statusEl.textContent = "Die Anfrage konnte nicht gesendet werden. Bitte schreiben Sie an info@sy-bausachverstaendiger.de oder rufen Sie an: 07131 6446967.";
+ } finally {
+ button.disabled = false;
+ }
  });
  })();
  </script>
