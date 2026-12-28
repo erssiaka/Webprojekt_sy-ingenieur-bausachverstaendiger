@@ -5,25 +5,26 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <title>Impressum | SY Ingenieur &amp; Bausachverständiger</title>
  <link rel="stylesheet" href="./assets/css/style.css" />
-<style id="cta-fix">header a[href*="termin"],header a[href*="kontakt"],nav a[href*="termin"],nav a[href*="kontakt"],header .btn,header .cta,nav .btn,nav .cta{background-color:#0f2942!important;color:#ffffff!important;border:1px solid #0f2942!important;opacity:1!important;visibility:visible!important;text-indent:0!important;font-size:.95rem!important;padding:.55rem 1rem!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}</style></head>
+</head>
 <body>
  <header class="site-header">
- <div class="container nav-bar">
- <a class="brand" href="./index.html">
+ <div class="container nav-wrap">
+ <a class="brand" href="./index.html" aria-label="Zur Startseite SY Ingenieur &amp; Bausachverständiger">
  <span class="brand-title">SY Ingenieur &amp; Bausachverständiger</span>
- <span class="brand-sub">Heilbronn</span>
+ <span class="brand-sub">DESAG-geprüfter Sachverständiger für Schäden an Gebäuden und Wertermittlung · Heilbronn</span>
  </a>
- <nav class="nav-links" aria-label="Hauptnavigation">
+ <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false">Menü</button>
+ <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
  <a href="./ueber-mich.html">Über mich</a>
  <a href="./leistungen.html">Leistungen</a>
  <a href="./praxis-faelle.html">Praxis &amp; Fälle</a>
  <a href="./ablaeufe.html">Abläufe</a>
- <a class="btn" href="./terminabfrage.html">Terminabfrage</a>
+ <a class="btn btn-gold" href="./terminabfrage.html">Terminabfrage</a>
  </nav>
  </div>
  </header>
 
- <main class="container section">
+ <main class="container legal-page">
  <div class="eyebrow">RECHTLICHE ANGABEN</div>
  <h1>Impressum</h1>
  <p class="lead">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).</p>
@@ -75,6 +76,7 @@
  </nav>
  </div>
  </footer>
+<script src="./assets/js/main.js"></script>
 <!-- Floating WhatsApp Button -->
 <a
   href="https://wa.me/4971316446967?text=Hallo%20Herr%20Siakam%2C%20ich%20habe%20eine%20Anfrage%20zu%20einem%20Baugutachten%20bzw.%20einer%20Immobilienbewertung."

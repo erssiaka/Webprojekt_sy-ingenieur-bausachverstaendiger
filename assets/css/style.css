@@ -165,12 +165,12 @@ h2 { font-size: clamp(24px, 3vw, 33px); line-height: 1.2; margin-bottom: 14px; l
  position: relative;
  z-index: 2;
 }
-.hero.hero-has-media.eyebrow,
-.hero.hero-interactive.eyebrow { color: #e8b07a; }
-.hero.hero-has-media.lead,
-.hero.hero-interactive.lead { color: #f1f5f9; }
-.hero.hero-has-media.info-box,
-.hero.hero-interactive.info-box {
+.hero.hero-has-media .eyebrow,
+.hero.hero-interactive .eyebrow { color: #e8b07a; }
+.hero.hero-has-media .lead,
+.hero.hero-interactive .lead { color: #f1f5f9; }
+.hero.hero-has-media .info-box,
+.hero.hero-interactive .info-box {
  background: rgba(255, 255, 255, 0.97);
  color: var(--ink);
  border-color: var(--border);
@@ -403,8 +403,8 @@ h2 {
  text-shadow: 0 2px 18px rgba(10, 18, 30, 0.45);
 }
 
-.hero.hero-has-media.lead,
-.hero.hero-interactive.lead {
+.hero.hero-has-media .lead,
+.hero.hero-interactive .lead {
  text-shadow: 0 1px 12px rgba(10, 18, 30, 0.38);
 }
 
@@ -795,3 +795,13 @@ a[href*="terminabfrage.html"].btn:active,
   background-color: #1ebe5d;
   transform: scale(1.06);
 }
+
+/* Impressum, Datenschutz, Fehlerseite */
+.legal-page { padding-top: 48px; padding-bottom: 64px; }
+.legal-page .card h2:not(:first-child),
+.legal-page .card h3 { margin-top: 26px; }
+.legal-page .card p + p { margin-top: 12px; }
+.brand { min-width: 0; }
+.brand-sub { line-height: 1.35; }
+.nav-links, .menu-toggle { flex-shrink: 0; }
+@media (max-width: 900px) { .site-header .nav-links { top: 100%; } }
