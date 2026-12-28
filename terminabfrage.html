@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Terminabfrage · SY Ingenieur &amp; Bausachverständiger</title>
+ <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+ <header class="site-header">
+ <div class="container nav-wrap">
+ <a class="brand" href="./index.html" aria-label="Zur Startseite SY Ingenieur &amp; Bausachverständiger">
+ <span class="brand-title">SY Ingenieur &amp; Bausachverständiger</span>
+ <span class="brand-sub">DESAG-zertifiziert · Heilbronn</span>
+ </a>
+ <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false">Menü</button>
+ <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
+ <a href="./ueber-mich.html">Über mich</a>
+ <a href="./leistungen.html">Leistungen</a>
+ <a href="./praxis-faelle.html">Praxis &amp; Fälle</a>
+ <a href="./ablaeufe.html">Abläufe</a>
+ <a class="btn btn-gold" href="./terminabfrage.html" aria-current="page">Terminabfrage</a>
+ </nav>
+ </div>
+ </header>
+
+ <main>
+ <section class="hero">
+ <div class="container hero-grid">
+ <div>
+ <div class="eyebrow">Terminabfrage</div>
+ <h1>Termin unverbindlich anfragen.</h1>
+ <p class="lead">
+ Ein Termin entsteht erst durch unsere persönliche Rückmeldung und Abstimmung. Alle Zeiten gelten für Heilbronn.
+ </p>
+ <form id="terminForm" class="card" style="display:flex;flex-direction:column;gap:14px;">
+ <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
+ <label style="font-size:14px;font-weight:600;">Ihr Name *<br />
+ <input type="text" name="name" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
+ </label>
+ <label style="font-size:14px;font-weight:600;">E-Mail-Adresse *<br />
+ <input type="email" name="email" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
+ </label>
+ <label style="font-size:14px;font-weight:600;">Wunschtag &amp; Uhrzeit<br />
+ <input type="text" name="wunschzeit" placeholder="z. B. Donnerstag, 10:00 Uhr" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
+ </label>
+ <label style="font-size:14px;font-weight:600;">Ihr Thema *<br />
+ <select name="thema" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;">
+ <option value="">Bitte auswählen</option>
+ <option>Kurzgutachten / fachliche Einschätzung</option>
+ <option>Ausführliches Gutachten / Bewertung</option>
+ <option>Schadensgutachten / Beweissicherung</option>
+ <option>Immobilienwertermittlung &amp; Kaufberatung</option>
+ <option>Bauschäden &amp; Schadensanalyse</option>
+ <option>Baubegleitung &amp; Qualitätssicherung</option>
+ <option>Notarkaufbereitung</option>
+ </select>
+ </label>
+ <label style="font-size:14px;font-weight:600;">Wobei können wir Sie unterstützen? *<br />
+ <textarea name="nachricht" rows="4" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;"></textarea>
+ </label>
+ <label style="font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;">
+ <input type="checkbox" required style="margin-top:3px;" />
+ <span>Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Terminanfrage einverstanden. *</span>
+ </label>
+ <button class="btn btn-gold" type="submit">Termin unverbindlich anfragen</button>
+ <p id="terminStatus" style="font-size:14px;"></p>
+ </form>
+ </div>
+ <div class="info-box">
+ <div class="eyebrow">Hinweise zur Abstimmung</div>
+ <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">
+ Vor-Ort-Termine, Anfahrt und Zeitumfang werden vor der Zusage persönlich mit Ihnen abgestimmt.
+ </p>
+ <p style="font-size:14px;color:var(--muted);">
+ Sie erhalten keine automatische Buchungszusage über dieses Formular.
+ </p>
+ </div>
+ </div>
+ </section>
+ </main>
+
+ <footer class="site-footer">
+ <div class="container footer-row">
+ <div class="footer-brand-wrap">
+ <div>
+ <strong>SY Ingenieur &amp; Bausachverständiger</strong><br />
+ Inhaber: Raoul Siakam · Heilbronn
+ </div>
+ </div>
+ <div class="footer-links">
+ <a href="./ueber-mich.html">Über mich</a>
+ <a href="./leistungen.html">Leistungen</a>
+ <a href="./praxis-faelle.html">Praxis &amp; Fälle</a>
+ <a href="./ablaeufe.html">Abläufe</a>
+ <a href="./terminabfrage.html">Terminabfrage</a> <a href="./impressum.html">Impressum</a> <a href="./datenschutz.html">Datenschutz</a>
+ </div>
+ </div>
+</footer>
+
+ <script src="./assets/js/main.js"></script>
+ <script>
+ (() => {
+ const form = document.getElementById("terminForm");
+ const statusEl = document.getElementById("terminStatus");
+ if (!form || !statusEl) return;
+ form.addEventListener("submit", (e) => {
+ e.preventDefault();
+ if (form.elements["website"] && form.elements["website"].value) return;
+ statusEl.textContent = "Vielen Dank für Ihre Anfrage. Wir melden uns persönlich zur Terminabstimmung.";
+ statusEl.style.color = "var(--accent-warm-hover)";
+ form.reset();
+ });
+ })();
+ </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
