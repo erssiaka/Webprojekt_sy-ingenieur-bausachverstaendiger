@@ -31,7 +31,7 @@
  <div class="eyebrow">Terminabfrage</div>
  <h1>Termin unverbindlich anfragen.</h1>
  <p class="lead">
- Ein Termin entsteht erst durch unsere persönliche Rückmeldung und Abstimmung. Alle Zeiten gelten für Heilbronn.
+ Ein Termin entsteht erst durch meine persönliche Rückmeldung und Abstimmung. Alle Zeiten gelten für Heilbronn.
  </p>
  <form id="terminForm" class="card" style="display:flex;flex-direction:column;gap:14px;">
  <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
@@ -40,6 +40,12 @@
  </label>
  <label style="font-size:14px;font-weight:600;">E-Mail-Adresse *<br />
  <input type="email" name="email" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
+ </label>
+ <label style="font-size:14px;font-weight:600;">Telefonnummer<br />
+ <input type="tel" name="telefon" autocomplete="tel" maxlength="50" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
+ </label>
+ <label style="font-size:14px;font-weight:600;">Ort des Objekts<br />
+ <input type="text" name="ort" placeholder="z. B. Heilbronn-Böckingen" maxlength="100" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
  </label>
  <label style="font-size:14px;font-weight:600;">Wunschtag &amp; Uhrzeit<br />
  <input type="text" name="wunschzeit" placeholder="z. B. Donnerstag, 10:00 Uhr" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;" />
@@ -53,10 +59,10 @@
  <option>Immobilienwertermittlung &amp; Kaufberatung</option>
  <option>Bauschäden &amp; Schadensanalyse</option>
  <option>Baubegleitung &amp; Qualitätssicherung</option>
- <option>Notarkaufbereitung</option>
+ <option>Vorbereitung auf den Notartermin</option>
  </select>
  </label>
- <label style="font-size:14px;font-weight:600;">Wobei können wir Sie unterstützen? *<br />
+ <label style="font-size:14px;font-weight:600;">Wobei kann ich Sie unterstützen? *<br />
  <textarea name="nachricht" rows="4" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:4px;"></textarea>
  </label>
  <label style="font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;">
@@ -85,7 +91,9 @@
  <div class="footer-brand-wrap">
  <div>
  <strong>SY Ingenieur &amp; Bausachverständiger</strong><br />
- Inhaber: Raoul Siakam · Heilbronn
+ Inhaber: Raoul Siakam · Heilbronn<br />
+ Telefon: <a href="tel:+4971316446967">07131 6446967</a><br />
+ E-Mail: <a href="mailto:info@sy-bausachverstaendiger.de">info@sy-bausachverstaendiger.de</a>
  </div>
  </div>
  <div class="footer-links">
@@ -110,10 +118,12 @@
  button.disabled = true;
  statusEl.textContent = "Wird gesendet …";
  try {
- const res = await fetch("/api/termin", { method: "POST", body: new FormData(form) });
+ const daten = new FormData(form);
+ daten.set("nachricht", "Telefon: " + (daten.get("telefon") || "-") + "\n" + "Ort des Objekts: " + (daten.get("ort") || "-") + "\n\n" + daten.get("nachricht"));
+ const res = await fetch("/api/termin", { method: "POST", body: daten });
  const data = await res.json();
  if (!res.ok || !data.ok) throw new Error(data.error);
- statusEl.textContent = "Vielen Dank für Ihre Anfrage. Wir melden uns persönlich zur Terminabstimmung.";
+ statusEl.textContent = "Vielen Dank für Ihre Anfrage. Ich melde mich persönlich zur Terminabstimmung.";
  form.reset();
  } catch {
  statusEl.textContent = "Die Anfrage konnte nicht gesendet werden. Bitte schreiben Sie an info@sy-bausachverstaendiger.de oder rufen Sie an: 07131 6446967.";
